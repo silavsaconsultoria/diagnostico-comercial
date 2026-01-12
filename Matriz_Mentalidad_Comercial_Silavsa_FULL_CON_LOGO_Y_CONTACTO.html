@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silavsa | Matriz de Mentalidad Comercial</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0ea5e9 0%, #1e3a8a 100%);
+            padding: 40px 20px;
+        }
+
+        .container{
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .header{
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #0ea5e9;
+            padding-bottom: 20px;
+        }
+
+        
+
+        .logo{
+            margin: 0 auto 12px auto;
+            text-align: center;
+        }
+        .logo-img{
+            max-width: 160px;
+            height: auto;
+        }
+
+        .cta-buttons{
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .cta{
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 999px;
+            font-weight: 800;
+            text-decoration: none;
+            color: white;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+            font-size: 1.0em;
+        }
+
+        .cta:hover{
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.22);
+        }
+
+        .cta-whatsapp{
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+        }
+
+        .cta-mail{
+            background: linear-gradient(135deg, #0ea5e9 0%, #1e3a8a 100%);
+        }
+
+.brand{
+            font-size: 1.05em;
+            color: #334155;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header h1{
+            color: #0f172a;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .header p{
+            color: #64748b;
+            font-size: 1.15em;
+        }
+
+        .intro{
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid #22c55e;
+        }
+
+        .intro h3{ color: #0f172a; margin-bottom: 12px; }
+
+        .matrix-table{
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .matrix-table thead th{
+            background: linear-gradient(135deg, #0ea5e9 0%, #1e3a8a 100%);
+            color: white;
+            padding: 20px;
+            font-size: 1.15em;
+            text-align: left;
+        }
+
+        .matrix-table thead th:first-child{ width: 25%; }
+
+        .matrix-table tbody td{
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        .matrix-table tbody tr:hover{ background: #f8fafc; }
+
+        .reactivo{
+            background: #fff5f5;
+            border-left: 4px solid #ef4444;
+        }
+
+        .directivo{
+            background: #f0fff4;
+            border-left: 4px solid #22c55e;
+        }
+
+        .categoria{
+            font-weight: 800;
+            color: #0f172a;
+            background: #e0f2fe;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .check-icon{ color: #22c55e; font-weight: 900; margin-right: 8px; }
+        .cross-icon{ color: #ef4444; font-weight: 900; margin-right: 8px; }
+
+        .autoevaluacion{
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
+            border-radius: 15px;
+        }
+
+        .autoevaluacion h2{ color: #0f172a; margin-bottom: 12px; }
+
+        .question{
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            border-left: 4px solid #0ea5e9;
+        }
+
+        .question p{
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .options{ display: flex; gap: 15px; flex-wrap: wrap; }
+
+        .option{
+            padding: 10px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: white;
+            user-select: none;
+        }
+
+        .option:hover{
+            border-color: #0ea5e9;
+            background: #e0f2fe;
+        }
+
+        .option.selected{
+            border-color: #22c55e;
+            background: #dcfce7;
+        }
+
+        .results{
+            margin-top: 28px;
+            padding: 22px;
+            background: white;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .results.show{ display: block; }
+
+        .score{
+            font-size: 2.7em;
+            font-weight: 900;
+            color: #0ea5e9;
+            text-align: center;
+            margin: 18px 0;
+        }
+
+        .interpretation{
+            padding: 18px;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+
+        .nivel-bajo{ background: #fff5f5; border-left: 6px solid #ef4444; }
+        .nivel-medio{ background: #fff7ed; border-left: 6px solid #f59e0b; }
+        .nivel-alto{ background: #f0fff4; border-left: 6px solid #22c55e; }
+
+        button{
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: white;
+            border: none;
+            padding: 14px 34px;
+            font-size: 1.05em;
+            font-weight: 800;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 8px 18px rgba(34,197,94,0.25);
+        }
+
+        button:hover{
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(34,197,94,0.35);
+        }
+
+        .action-plan{
+            margin-top: 18px;
+            padding: 18px;
+            background: #e0f2fe;
+            border-radius: 12px;
+        }
+
+        .action-plan h3{ color: #0f172a; margin-bottom: 10px; }
+
+        .action-plan ul{ list-style: none; padding: 0; }
+        .action-plan li{
+            padding: 10px 0 10px 30px;
+            position: relative;
+            color: #0f172a;
+        }
+        .action-plan li::before{
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #0ea5e9;
+            font-weight: 900;
+        }
+
+        .footer-note{
+            margin-top: 40px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            color: #334155;
+            font-size: 0.98em;
+        }
+        .footer-note strong{ color:#0f172a; }
+
+        @media print{
+            body{ background: white; padding: 0; }
+            .container{ box-shadow: none; }
+            .autoevaluacion, button{ display: none; }
+        }
+
+        @media (max-width: 768px){
+            .container{ padding: 25px; }
+            .matrix-table{ font-size: 0.9em; }
+            .options{ flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <img src="logo-silavsa.png.png" alt="Silavsa Consultoría" class="logo-img">
+            </div>
+            <div class="brand">SILAVSA CONSULTORÍA</div>
+            <h1>Matriz de Mentalidad Comercial</h1>
+            <p>Reactivo vs. Directivo: de “apagar incendios” a “dirigir con estructura”</p>
+            <div class="cta-buttons">
+                <a class="cta cta-whatsapp" href="https://wa.me/528123882553" target="_blank" rel="noopener">
+                    📲 Agendar llamada por WhatsApp
+                </a>
+                <a class="cta cta-mail" href="mailto:silavsaconsultoria@gmail.com">
+                    ✉️ Enviar correo
+                </a>
+            </div>
+
+        </div>
+
+        <div class="intro">
+            <h3>🎯 ¿Para qué sirve esta herramienta?</h3>
+            <p>
+                Esta matriz te ayuda a identificar si tu área comercial opera en modo <strong>reactivo</strong> (improvisación, urgencias y seguimiento irregular)
+                o en modo <strong>directivo</strong> (proceso, indicadores y decisiones con datos).
+                El objetivo es diagnosticar tu estilo actual y darte un plan corto para subir de nivel.
+            </p>
+        </div>
+
+        <h2 style="color: #0f172a; margin: 30px 0 20px 0;">📊 Matriz Comparativa</h2>
+
+        <table class="matrix-table">
+            <thead>
+                <tr>
+                    <th>Área de Decisión</th>
+                    <th>❌ Operación Reactiva</th>
+                    <th>✅ Dirección Comercial</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="categoria">📈 Generación de Oportunidades</td>
+                    <td class="reactivo">
+                        <span class="cross-icon">✗</span> Espero “referidos” o lo que llegue<br>
+                        <span class="cross-icon">✗</span> Prospección sin método ni foco<br>
+                        <span class="cross-icon">✗</span> Dependo del “vendedor estrella”
+                    </td>
+                    <td class="directivo">
+                        <span class="check-icon">✓</span> Estrategia de prospección definida<br>
+                        <span class="check-icon">✓</span> Segmento y priorizo cuentas clave<br>
+                        <span class="check-icon">✓</span> Pipeline alimentado con rutina
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="categoria">🧭 Proceso Comercial</td>
+                    <td class="reactivo">
+                        <span class="cross-icon">✗</span> Cada quien vende “a su manera”<br>
+                        <span class="cross-icon">✗</span> No hay etapas claras del embudo<br>
+                        <span class="cross-icon">✗</span> Se pierde el control en propuestas
+                    </td>
+                    <td class="directivo">
+                        <span class="check-icon">✓</span> Proceso documentado y repetible<br>
+                        <span class="check-icon">✓</span> Etapas y criterios por etapa<br>
+                        <span class="check-icon">✓</span> Reglas de avance y seguimiento
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="categoria">📊 Indicadores y Control</td>
+                    <td class="reactivo">
+                        <span class="cross-icon">✗</span> Decido por intuición o presión<br>
+                        <span class="cross-icon">✗</span> No mido conversión ni actividad<br>
+                        <span class="cross-icon">✗</span> Me entero tarde de los problemas
+                    </td>
+                    <td class="directivo">
+                        <span class="check-icon">✓</span> KPIs semanales visibles<br>
+                        <span class="check-icon">✓</span> Conversión por etapa del embudo<br>
+                        <span class="check-icon">✓</span> Alertas tempranas y ajustes medidos
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="categoria">📞 Seguimiento y Cierre</td>
+                    <td class="reactivo">
+                        <span class="cross-icon">✗</span> Seguimiento irregular (o se olvida)<br>
+                        <span class="cross-icon">✗</span> El cliente “lo piensa” y se enfría<br>
+                        <span class="cross-icon">✗</span Descuentos por nervio
+                    </td>
+                    <td class="directivo">
+                        <span class="check-icon">✓</span> Protocolo de seguimiento por días<br>
+                        <span class="check-icon">✓</span> Objeciones y cierres estandarizados<br>
+                        <span class="check-icon">✓</span> Decisión guiada, no presionada
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="categoria">👥 Liderazgo del Equipo</td>
+                    <td class="reactivo">
+                        <span class="cross-icon">✗</span> Micromanejo o abandono<br>
+                        <span class="cross-icon">✗</span> Reuniones sin agenda ni números<br>
+                        <span class="cross-icon">✗</span> Capacitación sin método
+                    </td>
+                    <td class="directivo">
+                        <span class="check-icon">✓</span> 1-1 estructurados y coaching práctico<br>
+                        <span class="check-icon">✓</span> Revisión semanal de pipeline y KPIs<br>
+                        <span class="check-icon">✓</span> Rutinas, playbooks y estándares
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="categoria">⏰ Gestión del Tiempo</td>
+                    <td class="reactivo">
+                        <span class="cross-icon">✗</span> Urgencias todo el día<br>
+                        <span class="cross-icon">✗</span> Sin bloques para estrategia<br>
+                        <span class="cross-icon">✗</span> Operación come la agenda
+                    </td>
+                    <td class="directivo">
+                        <span class="check-icon">✓</span> Bloques protegidos (estrategia/ventas)<br>
+                        <span class="check-icon">✓</span> Priorización por impacto<br>
+                        <span class="check-icon">✓</span> Delegación con control
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="categoria">🤖 Herramientas e IA</td>
+                    <td class="reactivo">
+                        <span class="cross-icon">✗</span> Todo en WhatsApp/mente del vendedor<br>
+                        <span class="cross-icon">✗</span> Notas sueltas, cero trazabilidad<br>
+                        <span class="cross-icon">✗</span> Reportes manuales (cuando se puede)
+                    </td>
+                    <td class="directivo">
+                        <span class="check-icon">✓</span> CRM o tablero simple con disciplina<br>
+                        <span class="check-icon">✓</span> Automatizaciones básicas de seguimiento<br>
+                        <span class="check-icon">✓</span> IA para redactar, resumir y analizar
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="categoria">💰 Proyección y Flujo de Caja</td>
+                    <td class="reactivo">
+                        <span class="cross-icon">✗</span> Sorpresas en cobranza/ingresos<br>
+                        <span class="cross-icon">✗</span> No proyecto a 30-90 días<br>
+                        <span class="cross-icon">✗</span> No conecto ventas con flujo
+                    </td>
+                    <td class="directivo">
+                        <span class="check-icon">✓</span> Proyección comercial a 90 días<br>
+                        <span class="check-icon">✓</span> Pipeline vinculado a ingresos esperados<br>
+                        <span class="check-icon">✓</span> Control de margen y condiciones
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="autoevaluacion">
+            <h2>🔍 Autoevaluación Rápida</h2>
+            <p>Responde y calcula tu nivel de mentalidad directiva comercial (máximo 50 puntos):</p>
+
+            <div class="question">
+                <p>1. ¿Con qué frecuencia revisas KPIs comerciales (pipeline, conversión, actividad, cierre)?</p>
+                <div class="options">
+                    <div class="option" data-points="0">Nunca o casi nunca</div>
+                    <div class="option" data-points="5">Mensualmente</div>
+                    <div class="option" data-points="10">Semanalmente</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>2. ¿Tu proceso comercial está documentado y se sigue igual por todo el equipo?</p>
+                <div class="options">
+                    <div class="option" data-points="0">No existe</div>
+                    <div class="option" data-points="5">Existe “en la cabeza”</div>
+                    <div class="option" data-points="10">Sí, documentado y se audita</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>3. ¿Cómo gestionas el seguimiento de prospectos?</p>
+                <div class="options">
+                    <div class="option" data-points="0">Memoria / WhatsApp</div>
+                    <div class="option" data-points="5">Excel básico</div>
+                    <div class="option" data-points="10">CRM o tablero con reglas</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>4. ¿Qué porcentaje de tu semana se va en operación vs. estrategia comercial?</p>
+                <div class="options">
+                    <div class="option" data-points="0">90% operación, 10% estrategia</div>
+                    <div class="option" data-points="5">70% operación, 30% estrategia</div>
+                    <div class="option" data-points="10">50/50 o menos operación</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>5. ¿Delegas tareas operativas con claridad y seguimiento?</p>
+                <div class="options">
+                    <div class="option" data-points="0">Hago todo yo</div>
+                    <div class="option" data-points="5">Delego algunas cosas</div>
+                    <div class="option" data-points="10">Sí, delego y controlo con indicadores</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 26px;">
+                <button onclick="calcularResultado()">Ver mi resultado</button>
+            </div>
+
+            <div class="results" id="resultados">
+                <h3 style="text-align: center; color: #0f172a;">Tu Puntuación</h3>
+                <div class="score" id="puntuacion">0/50</div>
+                <div id="interpretacion"></div>
+                <div class="action-plan" id="plan-accion"></div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <h3 style="color:#0f172a; margin-bottom: 12px;">📋 Indicadores Semanales que No Puedes Delegar</h3>
+            <ul style="list-style:none; padding:0;">
+                <li style="padding: 10px 0; border-bottom: 1px solid #e2e8f0;">
+                    <strong>1. Ventas Cerradas vs Meta</strong> — ¿vamos en ritmo o en excusas?
+                </li>
+                <li style="padding: 10px 0; border-bottom: 1px solid #e2e8f0;">
+                    <strong>2. Pipeline Activo (por etapa)</strong> — oportunidades reales, no “promesas”.
+                </li>
+                <li style="padding: 10px 0; border-bottom: 1px solid #e2e8f0;">
+                    <strong>3. Conversión por Etapa</strong> — dónde se caen y por qué.
+                </li>
+                <li style="padding: 10px 0; border-bottom: 1px solid #e2e8f0;">
+                    <strong>4. Actividad Comercial</strong> — llamadas, reuniones, propuestas, seguimiento.
+                </li>
+                <li style="padding: 10px 0;">
+                    <strong>5. Ingresos Proyectados a 30/60/90</strong> — ventas conectadas a flujo de caja.
+                </li>
+            </ul>
+            <p style="margin-top: 12px; color:#64748b;">
+                Tip: imprime esta hoja y úsala en tu junta semanal comercial. Si no hay números, no hay junta (solo terapia grupal).
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let selectedAnswers = {};
+
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const question = this.closest('.question');
+                const questionIndex = Array.from(document.querySelectorAll('.question')).indexOf(question);
+
+                question.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+
+                selectedAnswers[questionIndex] = parseInt(this.dataset.points);
+            });
+        });
+
+        function calcularResultado() {
+            const totalQuestions = 5;
+            if (Object.keys(selectedAnswers).length < totalQuestions) {
+                alert('Por favor responde todas las preguntas');
+                return;
+            }
+
+            const total = Object.values(selectedAnswers).reduce((a, b) => a + b, 0);
+            const maxScore = 50;
+            const percentage = (total / maxScore) * 100;
+
+            document.getElementById('puntuacion').textContent = `${total}/${maxScore} puntos`;
+            document.getElementById('resultados').classList.add('show');
+
+            let interpretacion = '';
+            let planAccion = '';
+            let nivelClass = '';
+
+            if (percentage < 40) {
+                nivelClass = 'nivel-bajo';
+                interpretacion = `
+                    <h4 style="color: #ef4444;">⚠️ Mentalidad Predominantemente Reactiva</h4>
+                    <p>Estás operando principalmente en modo “apagar incendios”. Esto frena el crecimiento y genera estrés. El antídoto es: proceso + indicadores + seguimiento.</p>
+                `;
+                planAccion = `
+                    <h3>🎯 Plan de Acción (7 días):</h3>
+                    <ul>
+                        <li>Define 3 KPIs y revísalos cada lunes (pipeline, conversión, actividad)</li>
+                        <li>Bloquea 2 horas semanales para estrategia (sin interrupciones)</li>
+                        <li>Implementa un tablero simple de pipeline (Excel/CRM básico)</li>
+                        <li>Establece protocolo de seguimiento: día 1, 3, 7, 14</li>
+                        <li>Documenta tus etapas del proceso comercial (aunque sea una hoja)</li>
+                    </ul>
+                `;
+            } else if (percentage < 70) {
+                nivelClass = 'nivel-medio';
+                interpretacion = `
+                    <h4 style="color: #f59e0b;">📊 Mentalidad en Transición</h4>
+                    <p>Tienes bases directivas, pero aún te jala la urgencia. Estás a ajustes finos de subir el estándar del área comercial.</p>
+                `;
+                planAccion = `
+                    <h3>🎯 Plan de Acción (30 días):</h3>
+                    <ul>
+                        <li>Automatiza recordatorios de seguimiento (CRM o agenda con reglas)</li>
+                        <li>Define criterios por etapa: qué es “calificado”, qué no</li>
+                        <li>Crea un dashboard semanal (1 página) para decisiones rápidas</li>
+                        <li>Implementa 1-1 semanales con agenda y pipeline</li>
+                        <li>Establece metas SMART a 90 días (por etapa y por canal)</li>
+                    </ul>
+                `;
+            } else {
+                nivelClass = 'nivel-alto';
+                interpretacion = `
+                    <h4 style="color: #22c55e;">🏆 Mentalidad Directiva Consolidada</h4>
+                    <p>Operas con estrategia y datos. Ahora el reto es escalar: estandarizar, entrenar al equipo y reducir dependencia de personas clave.</p>
+                `;
+                planAccion = `
+                    <h3>🎯 Plan de Optimización (90 días):</h3>
+                    <ul>
+                        <li>Documenta playbooks: prospección, discovery, propuesta, cierre</li>
+                        <li>Entrena al equipo en manejo de objeciones y cierres (estándares)</li>
+                        <li>Implementa análisis por segmento: qué clientes dejan margen real</li>
+                        <li>Automatiza reportes semanales y alertas tempranas</li>
+                        <li>Define objetivos de crecimiento por canal (inbound/outbound/alianzas)</li>
+                    </ul>
+                `;
+            }
+
+            document.getElementById('interpretacion').innerHTML = `<div class="interpretation ${nivelClass}">${interpretacion}</div>`;
+            document.getElementById('plan-accion').innerHTML = planAccion;
+
+            document.getElementById('resultados').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>
